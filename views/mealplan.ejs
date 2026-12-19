@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Planning | NutriCare</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .meal-result {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 15px;
+            background: #fff8f3;
+            border: 1px solid #d995a3;
+            box-shadow: 0 6px 20px rgba(72,19,35,.08);
+            color: #3e2029;
+        }
+
+        .meal-result h2 {
+            color: #481323;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 18px;
+        }
+
+        .meal-result h3 {
+            color: #641d35;
+            margin: 18px 0 6px;
+        }
+
+        .meal-result p {
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .meal-result .success-heading {
+            color: #641d35;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e5c5cc;
+        }
+
+        .meal-error {
+            color: #a3263e;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-apple-whole"></i>
+            <h1>NutriCare</h1>
+            <p>Eat Healthy • Live Better</p>
+        </div>
+
+        <nav>
+            <a href="/"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="/food-database"><i class="fa-solid fa-apple-whole"></i> Food Database</a>
+            <a href="/calculators"><i class="fa-solid fa-calculator"></i> Calculators</a>
+            <a href="/patients"><i class="fa-solid fa-users"></i> My Patients</a>
+            <a href="/assessment"><i class="fa-solid fa-clipboard-list"></i> Nutrition Assessment</a>
+            <a href="/meal-plans" class="active"><i class="fa-solid fa-utensils"></i> Meal Plans</a>
+            <a href="/progress"><i class="fa-solid fa-chart-line"></i> Progress Tracker</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#settings"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="#help"><i class="fa-solid fa-headset"></i> Help & Support</a>
+        </div>
+
+        <div class="sidebar-quote">Good Nutrition<br>is Self-Care ♥</div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 style="font-family:'Playfair Display',serif;color:#481323;">Meal Planning</h2>
+                <p style="color:#8b6971;font-size:13px;">Create balanced nutrition plans for patients</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">R</div>
+                <div>
+                    <h3>Nutritionist</h3>
+                    <p>NutriCare</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-header">
+            <h1>Create a Meal Plan ♥</h1>
+            <p>Build personalized daily meal plans with balanced nutrition.</p>
+        </section>
+
+        <section class="content-card">
+            <h2><i class="fa-solid fa-bowl-food"></i> Meal Plan Details</h2>
+
+            <form id="mealForm">
+
+                <label>Patient Name</label>
+                <input type="text" name="patientName" placeholder="Enter patient name" required>
+
+                <label>Meal Plan Title</label>
+                <input type="text" name="planName" placeholder="e.g. Healthy Weight Gain Plan" required>
+
+                <label>Daily Calorie Target (kcal)</label>
+                <input type="number" name="calories" min="1" placeholder="e.g. 2000" required>
+
+                <label>Breakfast</label>
+                <textarea name="breakfast" rows="3" placeholder="Food items and portion sizes"></textarea>
+
+                <label>Morning Snack</label>
+                <textarea name="morningSnack" rows="2" placeholder="Enter snack"></textarea>
+
+                <label>Lunch</label>
+                <textarea name="lunch" rows="3" placeholder="Food items and portion sizes"></textarea>
+
+                <label>Evening Snack</label>
+                <textarea name="eveningSnack" rows="2" placeholder="Enter snack"></textarea>
+
+                <label>Dinner</label>
+                <textarea name="dinner" rows="3" placeholder="Food items and portion sizes"></textarea>
+
+                <label>Additional Notes</label>
+                <textarea name="notes" rows="3" placeholder="Add dietary instructions"></textarea>
+
+                <button type="submit" class="primary-btn" id="saveMealButton">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Meal Plan
+                </button>
+
+            </form>
+
+            <div id="mealResult" class="meal-result" aria-live="polite"></div>
+
+        </section>
+
+        <footer>Made with ♥ by NutriCare | Your Health, Our Priority</footer>
+
+    </main>
+</div>
+
+<script>
+    const mealForm = document.getElementById('mealForm');
+    const mealResult = document.getElementById('mealResult');
+    const saveMealButton = document.getElementById('saveMealButton');
+
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, function(char) {
+            return {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            }[char];
+        });
+    }
+
+    mealForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const mealData = Object.fromEntries(new FormData(mealForm));
+
+        saveMealButton.disabled = true;
+        saveMealButton.textContent = 'Saving...';
+
+        try {
+            const response = await fetch('/meal-plans', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(mealData)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.success === false) {
+                throw new Error(result.message || 'Unable to save meal plan.');
+            }
+
+            mealResult.style.display = 'block';
+            mealResult.innerHTML = `
+                <h2 class="success-heading">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Meal Plan Saved Successfully!
+                </h2>
+
+                <h3>Patient Name</h3>
+                <p>${escapeHTML(mealData.patientName)}</p>
+
+                <h3>Meal Plan Title</h3>
+                <p>${escapeHTML(mealData.planName)}</p>
+
+                <h3>Daily Calorie Target</h3>
+                <p>${escapeHTML(mealData.calories)} kcal</p>
+
+                <h3>Breakfast</h3>
+                <p>${escapeHTML(mealData.breakfast || 'Not provided')}</p>
+
+                <h3>Morning Snack</h3>
+                <p>${escapeHTML(mealData.morningSnack || 'Not provided')}</p>
+
+                <h3>Lunch</h3>
+                <p>${escapeHTML(mealData.lunch || 'Not provided')}</p>
+
+                <h3>Evening Snack</h3>
+                <p>${escapeHTML(mealData.eveningSnack || 'Not provided')}</p>
+
+                <h3>Dinner</h3>
+                <p>${escapeHTML(mealData.dinner || 'Not provided')}</p>
+
+                <h3>Additional Notes</h3>
+                <p>${escapeHTML(mealData.notes || 'None')}</p>
+            `;
+
+            mealForm.reset();
+
+        } catch (error) {
+            mealResult.style.display = 'block';
+            mealResult.innerHTML = `
+                <p class="meal-error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    ${escapeHTML(error.message)}
+                </p>
+            `;
+        } finally {
+            saveMealButton.disabled = false;
+            saveMealButton.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Meal Plan';
+        }
+    });
+</script>
+
+</body>
+</html>

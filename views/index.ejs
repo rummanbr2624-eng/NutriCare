@@ -1,0 +1,344 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriCare | Nutrition Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fa-solid fa-apple-whole"></i>
+            <h1>NutriCare</h1>
+            <p>Eat Healthy • Live Better</p>
+        </div>
+
+        <nav>
+            <a href="/" class="active">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="/food-database">
+                <i class="fa-solid fa-apple-whole"></i> Food Database
+            </a>
+
+            <a href="/calculators">
+                <i class="fa-solid fa-calculator"></i> Calculators
+            </a>
+
+            <a href="/patients">
+                <i class="fa-solid fa-users"></i> My Patients
+            </a>
+
+            <a href="/assessment">
+                <i class="fa-solid fa-clipboard-list"></i> Nutrition Assessment
+            </a>
+
+            <a href="/meal-plans">
+                <i class="fa-solid fa-utensils"></i> Meal Plans
+            </a>
+
+            <a href="/progress">
+                <i class="fa-solid fa-chart-line"></i> Progress Tracker
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#settings">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+
+            <a href="#help">
+                <i class="fa-solid fa-headset"></i> Help & Support
+            </a>
+        </div>
+
+        <div class="sidebar-quote">
+            Good Nutrition<br>is Self-Care ♥
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search foods, plans, or tools...">
+            </div>
+
+            <div class="profile">
+                <div class="avatar">R</div>
+
+                <div>
+                    <h3>Rumman</h3>
+                    <p>Nutritionist</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div class="welcome-text">
+
+                <span>YOUR PERSONAL NUTRITION SPACE</span>
+
+                <h2>
+                    Welcome to<br>
+                    <strong>NutriCare</strong>
+                </h2>
+
+                <p>
+                    Your complete nutrition management platform
+                    for a healthier, happier life.
+                </p>
+
+                <a href="#tools" class="primary-btn">
+                    Explore Features
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="welcome-illustration">
+
+                <div class="illustration-circle">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+
+                <h3>Your Nutritionist</h3>
+                <p>Helping you make healthier choices ♥</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-section">
+
+            <div class="section-heading">
+                <h2>Your Nutrition Overview</h2>
+                <p>A little progress every day adds up.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-fire"></i>
+                    <h3>0</h3>
+                    <p>Calories Tracked</p>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>0</h3>
+                    <p>Patients Managed</p>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>0</h3>
+                    <p>Meal Plans Created</p>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-heart"></i>
+                    <h3>100%</h3>
+                    <p>Wellness Goals</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK TOOLS -->
+        <section class="tools-section" id="tools">
+
+            <div class="section-heading">
+                <h2>Explore Your Tools ✨</h2>
+                <p>Everything you need in one place.</p>
+            </div>
+
+            <div class="tools-grid">
+
+                <!-- FOOD DATABASE -->
+                <a href="/food-database" class="tool-card">
+
+                    <i class="fa-solid fa-apple-whole"></i>
+
+                    <h3>Food Database</h3>
+
+                    <p>
+                        Explore food nutrition information
+                        and nutrient values.
+                    </p>
+
+                    <span>
+                        Explore
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <!-- CALCULATORS -->
+                <a href="/calculators" class="tool-card">
+
+                    <i class="fa-solid fa-calculator"></i>
+
+                    <h3>Nutrition Calculators</h3>
+
+                    <p>
+                        Calculate BMI, BMR, TDEE
+                        and ideal body weight.
+                    </p>
+
+                    <span>
+                        Calculate
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <!-- PATIENT MANAGEMENT -->
+                <a href="/patients" class="tool-card">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <h3>Patient Management</h3>
+
+                    <p>
+                        Register and manage
+                        patient information.
+                    </p>
+
+                    <span>
+                        Manage
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <!-- NUTRITION ASSESSMENT -->
+                <a href="/assessment" class="tool-card">
+
+                    <i class="fa-solid fa-clipboard-list"></i>
+
+                    <h3>Nutrition Assessment</h3>
+
+                    <p>
+                        Record patient nutrition
+                        assessments.
+                    </p>
+
+                    <span>
+                        Get Started
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <!-- MEAL PLANNING -->
+                <a href="/meal-plans" class="tool-card">
+
+                    <i class="fa-solid fa-bowl-food"></i>
+
+                    <h3>Create Meal Plan</h3>
+
+                    <p>
+                        Prepare balanced meal plans
+                        for your patients.
+                    </p>
+
+                    <span>
+                        Create
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <!-- PATIENT PROGRESS -->
+                <a href="/progress" class="tool-card">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <h3>Patient Progress</h3>
+
+                    <p>
+                        Record measurements and
+                        calculate patient BMI.
+                    </p>
+
+                    <span>
+                        Track Progress
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM BANNER -->
+        <section class="bottom-banner">
+
+            <div>
+                <span>HEALTHY CHOICES, HAPPIER LIFE</span>
+
+                <h2>Your Nutrition Journey Starts Here!</h2>
+
+                <p>
+                    Small changes today create a healthier tomorrow.
+                </p>
+            </div>
+
+            <i class="fa-solid fa-heart"></i>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            Made with ♥ by NutriCare | Your Health, Our Priority
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/js/app.js"></script>
+
+</body>
+</html>

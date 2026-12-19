@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition Calculators | NutriCare</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .calculator-box {
+            background: #fff8f3;
+            border: 1px solid #f0d9dd;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(100,29,53,.06);
+        }
+
+        .calculator-box h3 {
+            color: #641d35;
+            margin-bottom: 12px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .calculator-box label {
+            display: block;
+            margin: 12px 0 6px;
+            color: #481323;
+            font-weight: 600;
+        }
+
+        .calculator-box input,
+        .calculator-box select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e6cbd1;
+            border-radius: 9px;
+            background: white;
+            color: #3e2029;
+            box-sizing: border-box;
+            font: inherit;
+        }
+
+        .calculator-box button {
+            margin-top: 16px;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 9px;
+            background: #641d35;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .calculator-box button:hover {
+            background: #481323;
+        }
+
+        .calculator-box button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .result {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 12px;
+            background: #f5dfe0;
+            color: #481323;
+            display: none;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .result h4 {
+            color: #641d35;
+            margin: 0 0 10px;
+            font-size: 17px;
+        }
+
+        .result p {
+            margin: 7px 0;
+        }
+
+        @media(max-width: 600px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fa-solid fa-apple-whole"></i>
+            <h1>NutriCare</h1>
+            <p>Eat Healthy • Live Better</p>
+        </div>
+
+        <nav>
+            <a href="/"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="/food-database"><i class="fa-solid fa-apple-whole"></i> Food Database</a>
+            <a href="/calculators" class="active"><i class="fa-solid fa-calculator"></i> Calculators</a>
+            <a href="/patients"><i class="fa-solid fa-users"></i> My Patients</a>
+            <a href="/assessment"><i class="fa-solid fa-clipboard-list"></i> Nutrition Assessment</a>
+            <a href="/meal-plans"><i class="fa-solid fa-utensils"></i> Meal Plans</a>
+            <a href="/progress"><i class="fa-solid fa-chart-line"></i> Progress Tracker</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#settings"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="#help"><i class="fa-solid fa-headset"></i> Help & Support</a>
+        </div>
+
+        <div class="sidebar-quote">
+            Good Nutrition<br>is Self-Care ♥
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2 style="font-family:'Playfair Display',serif;color:#481323;">
+                    Nutrition Calculators
+                </h2>
+
+                <p style="color:#8b6971;font-size:13px;">
+                    Calculate important nutritional measurements
+                </p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">R</div>
+                <div>
+                    <h3>Nutritionist</h3>
+                    <p>NutriCare</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="page-header">
+            <h1>Nutrition Calculators ♥</h1>
+            <p>Quick tools to support your nutritional assessments.</p>
+        </section>
+
+        <section class="calculator-grid">
+
+            <!-- BMI CALCULATOR -->
+
+            <div class="calculator-box">
+
+                <h3>
+                    <i class="fa-solid fa-weight-scale"></i>
+                    BMI Calculator
+                </h3>
+
+                <form id="bmiForm">
+
+                    <label>Weight (kg)</label>
+                    <input type="number" id="bmiWeight" min="0.1" step="0.1" required>
+
+                    <label>Height (cm)</label>
+                    <input type="number" id="bmiHeight" min="0.1" step="0.1" required>
+
+                    <button type="submit">Calculate BMI</button>
+
+                </form>
+
+                <div class="result" id="bmiResult"></div>
+
+            </div>
+
+
+            <!-- BMR CALCULATOR -->
+
+            <div class="calculator-box">
+
+                <h3>
+                    <i class="fa-solid fa-fire"></i>
+                    BMR Calculator
+                </h3>
+
+                <form id="bmrForm">
+
+                    <label>Weight (kg)</label>
+                    <input type="number" id="bmrWeight" min="0.1" step="0.1" required>
+
+                    <label>Height (cm)</label>
+                    <input type="number" id="bmrHeight" min="0.1" step="0.1" required>
+
+                    <label>Age</label>
+                    <input type="number" id="bmrAge" min="1" required>
+
+                    <label>Gender</label>
+                    <select id="bmrGender" required>
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+
+                    <button type="submit">Calculate BMR</button>
+
+                </form>
+
+                <div class="result" id="bmrResult"></div>
+
+            </div>
+
+
+            <!-- TDEE CALCULATOR -->
+
+            <div class="calculator-box">
+
+                <h3>
+                    <i class="fa-solid fa-bolt"></i>
+                    TDEE Calculator
+                </h3>
+
+                <form id="tdeeForm">
+
+                    <label>Weight (kg)</label>
+                    <input type="number" id="tdeeWeight" min="0.1" step="0.1" required>
+
+                    <label>Height (cm)</label>
+                    <input type="number" id="tdeeHeight" min="0.1" step="0.1" required>
+
+                    <label>Age</label>
+                    <input type="number" id="tdeeAge" min="1" required>
+
+                    <label>Gender</label>
+                    <select id="tdeeGender" required>
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+
+                    <label>Activity Level</label>
+                    <select id="activity" required>
+                        <option value="1.2">Sedentary</option>
+                        <option value="1.375">Lightly active</option>
+                        <option value="1.55">Moderately active</option>
+                        <option value="1.725">Very active</option>
+                        <option value="1.9">Extra active</option>
+                    </select>
+
+                    <button type="submit">Calculate TDEE</button>
+
+                </form>
+
+                <div class="result" id="tdeeResult"></div>
+
+            </div>
+
+
+            <!-- IBW CALCULATOR -->
+
+            <div class="calculator-box">
+
+                <h3>
+                    <i class="fa-solid fa-ruler"></i>
+                    Ideal Body Weight
+                </h3>
+
+                <form id="ibwForm">
+
+                    <label>Height (cm)</label>
+                    <input type="number" id="ibwHeight" min="0.1" step="0.1" required>
+
+                    <label>Gender</label>
+                    <select id="ibwGender" required>
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+
+                    <button type="submit">Calculate IBW</button>
+
+                </form>
+
+                <div class="result" id="ibwResult"></div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Made with ♥ by NutriCare | Your Health, Our Priority
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[char]);
+}
+
+
+async function calculate(formId, route, resultId, fields, title) {
+
+    document.getElementById(formId).addEventListener('submit', async function(e) {
+
+        e.preventDefault();
+
+        const data = {};
+
+        fields.forEach(field => {
+            data[field.name] = document.getElementById(field.id).value;
+        });
+
+        const resultBox = document.getElementById(resultId);
+        const button = this.querySelector('button');
+
+        resultBox.style.display = 'block';
+        resultBox.textContent = 'Calculating...';
+
+        button.disabled = true;
+
+        try {
+
+            const response = await fetch(route, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || 'Calculation failed');
+            }
+
+            const resultRows = Object.entries(result)
+                .map(([key, value]) => `
+                    <p>
+                        <strong>${escapeHTML(
+                            key.replace(/([A-Z])/g, ' $1')
+                        )}:</strong>
+                        ${escapeHTML(value)}
+                    </p>
+                `)
+                .join('');
+
+            resultBox.innerHTML = `
+                <h4>
+                    <i class="fa-solid fa-circle-check"></i>
+                    ${title} Result
+                </h4>
+                ${resultRows}
+            `;
+
+        } catch (error) {
+
+            resultBox.innerHTML = `
+                <p style="color:#a3263e;">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    ${escapeHTML(error.message)}
+                </p>
+            `;
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    });
+
+}
+
+
+// BMI
+
+calculate('bmiForm', '/bmi', 'bmiResult', [
+    {name: 'weight', id: 'bmiWeight'},
+    {name: 'height', id: 'bmiHeight'}
+], 'BMI');
+
+
+// BMR
+
+calculate('bmrForm', '/bmr', 'bmrResult', [
+    {name: 'weight', id: 'bmrWeight'},
+    {name: 'height', id: 'bmrHeight'},
+    {name: 'age', id: 'bmrAge'},
+    {name: 'gender', id: 'bmrGender'}
+], 'BMR');
+
+
+// TDEE
+
+calculate('tdeeForm', '/tdee', 'tdeeResult', [
+    {name: 'weight', id: 'tdeeWeight'},
+    {name: 'height', id: 'tdeeHeight'},
+    {name: 'age', id: 'tdeeAge'},
+    {name: 'gender', id: 'tdeeGender'},
+    {name: 'activityLevel', id: 'activity'}
+], 'TDEE');
+
+
+// IDEAL BODY WEIGHT
+
+calculate('ibwForm', '/ibw', 'ibwResult', [
+    {name: 'height', id: 'ibwHeight'},
+    {name: 'gender', id: 'ibwGender'}
+], 'Ideal Body Weight');
+
+</script>
+
+</body>
+</html>

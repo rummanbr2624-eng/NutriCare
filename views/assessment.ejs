@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition Assessment | NutriCare</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .assessment-page {
+            padding: 30px;
+            max-width: 1100px;
+        }
+
+        .assessment-heading {
+            margin-bottom: 25px;
+        }
+
+        .assessment-heading h1 {
+            color: #481323;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 8px;
+        }
+
+        .assessment-card {
+            background: #fff8f3;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(72,19,35,.07);
+            border: 1px solid #f0dadd;
+        }
+
+        .assessment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 20px;
+        }
+
+        .assessment-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .assessment-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .assessment-field label {
+            color: #481323;
+            font-weight: 600;
+        }
+
+        .assessment-field input,
+        .assessment-field select,
+        .assessment-field textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e5c5cc;
+            border-radius: 9px;
+            background: white;
+            color: #3e2029;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .assessment-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .assessment-submit {
+            margin-top: 22px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 9px;
+            background: #641d35;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .assessment-submit:hover {
+            background: #481323;
+        }
+
+        .assessment-result {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            background: #f5dfe0;
+            border: 1px solid #d995a3;
+            border-radius: 12px;
+            color: #481323;
+        }
+
+        .assessment-result h3 {
+            margin-top: 0;
+        }
+
+        .assessment-result p {
+            margin: 9px 0;
+        }
+
+        @media(max-width: 700px) {
+            .assessment-page {
+                padding: 15px;
+            }
+
+            .assessment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .assessment-field.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2><i class="fa-solid fa-heart-pulse"></i> NutriCare</h2>
+            <p>Nutrition Management</p>
+        </div>
+
+        <nav>
+            <a href="/"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="/patients"><i class="fa-solid fa-users"></i> Patients</a>
+            <a href="/assessment" class="active"><i class="fa-solid fa-clipboard-list"></i> Assessment</a>
+            <a href="/food-database"><i class="fa-solid fa-apple-whole"></i> Food Database</a>
+            <a href="/calculators"><i class="fa-solid fa-calculator"></i> Calculators</a>
+            <a href="/meal-plans"><i class="fa-solid fa-utensils"></i> Meal Planning</a>
+            <a href="/progress"><i class="fa-solid fa-chart-line"></i> Patient Progress</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="#"><i class="fa-solid fa-circle-question"></i> Help & Support</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="assessment-page">
+
+            <div class="assessment-heading">
+                <h1>Nutrition Assessment</h1>
+                <p>Record patient details and evaluate their nutritional status.</p>
+            </div>
+
+            <div class="assessment-card">
+                <form id="assessmentForm">
+
+                    <div class="assessment-grid">
+
+                        <div class="assessment-field">
+                            <label>Patient Name</label>
+                            <input type="text" name="patientName" required>
+                        </div>
+
+                        <div class="assessment-field">
+                            <label>Age</label>
+                            <input type="number" name="age" min="1" required>
+                        </div>
+
+                        <div class="assessment-field">
+                            <label>Gender</label>
+                            <select name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="assessment-field">
+                            <label>Weight (kg)</label>
+                            <input type="number" name="weight" step="0.1" min="0.1" required>
+                        </div>
+
+                        <div class="assessment-field">
+                            <label>Height (cm)</label>
+                            <input type="number" name="height" step="0.1" min="0.1" required>
+                        </div>
+
+                        <div class="assessment-field full">
+                            <label>Dietary Habits</label>
+                            <textarea name="dietaryHabits" placeholder="Describe daily food intake and eating habits..."></textarea>
+                        </div>
+
+                        <div class="assessment-field full">
+                            <label>Medical History</label>
+                            <textarea name="medicalHistory" placeholder="Enter relevant medical history..."></textarea>
+                        </div>
+
+                        <div class="assessment-field full">
+                            <label>Additional Notes</label>
+                            <textarea name="notes" placeholder="Enter assessment observations..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="assessment-submit">
+                        <i class="fa-solid fa-floppy-disk"></i> Submit Assessment
+                    </button>
+
+                </form>
+
+                <div id="assessmentResult" class="assessment-result" aria-live="polite"></div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script>
+    const assessmentForm = document.getElementById('assessmentForm');
+    const assessmentResult = document.getElementById('assessmentResult');
+
+    assessmentForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const formData = Object.fromEntries(new FormData(assessmentForm));
+
+        const weight = Number(formData.weight);
+        const height = Number(formData.height);
+
+        if (weight <= 0 || height <= 0) {
+            assessmentResult.style.display = 'block';
+            assessmentResult.textContent = 'Please enter a valid weight and height.';
+            return;
+        }
+
+        const bmi = weight / ((height / 100) ** 2);
+
+        try {
+            const response = await fetch('/assessment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Assessment could not be saved.');
+            }
+
+            assessmentResult.style.display = 'block';
+            assessmentResult.innerHTML = `
+                <h3><i class="fa-solid fa-circle-check"></i> Assessment Submitted Successfully</h3>
+                <p><strong>Patient:</strong> ${escapeHTML(formData.patientName)}</p>
+                <p><strong>Age:</strong> ${escapeHTML(formData.age)}</p>
+                <p><strong>Gender:</strong> ${escapeHTML(formData.gender)}</p>
+                <p><strong>Weight:</strong> ${weight} kg</p>
+                <p><strong>Height:</strong> ${height} cm</p>
+                <p><strong>BMI:</strong> ${bmi.toFixed(2)}</p>
+                <p><strong>Dietary Habits:</strong> ${escapeHTML(formData.dietaryHabits || 'Not provided')}</p>
+                <p><strong>Medical History:</strong> ${escapeHTML(formData.medicalHistory || 'Not provided')}</p>
+                <p><strong>Notes:</strong> ${escapeHTML(formData.notes || 'None')}</p>
+            `;
+
+            assessmentForm.reset();
+
+        } catch (error) {
+            assessmentResult.style.display = 'block';
+            assessmentResult.innerHTML = '<p>' + escapeHTML(error.message) + '</p>';
+        }
+    });
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function(char) {
+            return {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            }[char];
+        });
+    }
+</script>
+
+</body>
+</html>

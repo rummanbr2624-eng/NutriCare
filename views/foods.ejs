@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriCare | Food Database</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <h2>Food Database 🍎</h2>
+            <p>Explore nutritional values of different foods.</p>
+        </div>
+        <a href="/" class="primary-btn">Back to Dashboard</a>
+    </header>
+
+    <section class="section-heading">
+        <h2>Explore Your Foods</h2>
+        <p>Nutrition values are listed per 100 grams.</p>
+    </section>
+
+    <div class="search-box">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="foodSearch" placeholder="Search for a food...">
+    </div>
+
+    <div id="foodContainer" class="tools-grid"></div>
+</main>
+
+<script>
+    const container = document.getElementById('foodContainer');
+    const search = document.getElementById('foodSearch');
+
+    let allFoods = [];
+
+    async function loadFoods() {
+        try {
+            const response = await fetch('/foods');
+            allFoods = await response.json();
+            displayFoods(allFoods);
+        } catch (error) {
+            container.innerHTML = '<p>Could not load foods. Please try again.</p>';
+        }
+    }
+
+    function displayFoods(foods) {
+        container.innerHTML = '';
+
+        if (foods.length === 0) {
+            container.innerHTML = '<p>No foods found.</p>';
+            return;
+        }
+
+        foods.forEach(food => {
+            const card = document.createElement('div');
+            card.className = 'tool-card';
+
+            card.innerHTML = `
+                <i class="fa-solid fa-apple-whole"></i>
+                <h3>${food.name}</h3>
+                <p>Category: ${food.category}</p>
+                <p>Calories: ${food.calories} kcal</p>
+                <p>Protein: ${food.protein} g</p>
+                <p>Carbohydrates: ${food.carbs} g</p>
+                <p>Fats: ${food.fats} g</p>
+            `;
+
+            container.appendChild(card);
+        });
+    }
+
+    search.addEventListener('input', function() {
+        const term = search.value.toLowerCase();
+
+        const filteredFoods = allFoods.filter(food =>
+            food.name.toLowerCase().includes(term) ||
+            food.category.toLowerCase().includes(term)
+        );
+
+        displayFoods(filteredFoods);
+    });
+
+    loadFoods();
+</script>
+
+</body>
+</html>

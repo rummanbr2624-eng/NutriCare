@@ -1,0 +1,431 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Management | NutriCare</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .patient-result {
+            display: none;
+            padding: 14px 18px;
+            margin-top: 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .patient-result.success {
+            display: block;
+            color: #286344;
+            background: #e7f5ec;
+            border: 1px solid #b9dfc6;
+        }
+
+        .patient-result.error {
+            display: block;
+            color: #9b263d;
+            background: #fff0f1;
+            border: 1px solid #efc2ca;
+        }
+
+        .register-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fa-solid fa-apple-whole"></i>
+            <h1>NutriCare</h1>
+            <p>Eat Healthy • Live Better</p>
+        </div>
+
+        <nav>
+            <a href="/">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="/food-database">
+                <i class="fa-solid fa-apple-whole"></i> Food Database
+            </a>
+
+            <a href="/calculators">
+                <i class="fa-solid fa-calculator"></i> Calculators
+            </a>
+
+            <a href="/patients" class="active">
+                <i class="fa-solid fa-users"></i> My Patients
+            </a>
+
+            <a href="/assessment">
+                <i class="fa-solid fa-clipboard-list"></i> Nutrition Assessment
+            </a>
+
+            <a href="/meal-plans">
+                <i class="fa-solid fa-utensils"></i> Meal Plans
+            </a>
+
+            <a href="/progress">
+                <i class="fa-solid fa-chart-line"></i> Progress Tracker
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#settings">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+
+            <a href="#help">
+                <i class="fa-solid fa-headset"></i> Help & Support
+            </a>
+        </div>
+
+        <div class="sidebar-quote">
+            Good Nutrition<br>is Self-Care ♥
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h2 style="font-family:'Playfair Display',serif;color:#481323;">
+                    Patient Management
+                </h2>
+
+                <p style="color:#8b6971;font-size:13px;">
+                    Manage your nutrition patients
+                </p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">R</div>
+
+                <div>
+                    <h3>Nutritionist</h3>
+                    <p>NutriCare</p>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRO -->
+        <section class="page-header">
+            <h1>My Patients ♥</h1>
+            <p>Register patients and keep their nutrition information organized.</p>
+        </section>
+
+
+        <!-- REGISTRATION FORM -->
+        <section class="content-card">
+
+            <h2>
+                <i class="fa-solid fa-user-plus"></i>
+                Register New Patient
+            </h2>
+
+            <p style="color:#8b6971;margin-bottom:22px;font-size:13px;">
+                Enter the patient's basic information below.
+            </p>
+
+            <form id="patientForm">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter patient name"
+                    required
+                >
+
+                <label>Age</label>
+
+                <input
+                    type="number"
+                    name="age"
+                    placeholder="Enter age"
+                    min="1"
+                    required
+                >
+
+                <label>Gender</label>
+
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label>Weight (kg)</label>
+
+                <input
+                    type="number"
+                    name="weight"
+                    placeholder="Enter weight"
+                    min="0.1"
+                    step="0.1"
+                    required
+                >
+
+                <label>Height (cm)</label>
+
+                <input
+                    type="number"
+                    name="height"
+                    placeholder="Enter height"
+                    min="0.1"
+                    step="0.1"
+                    required
+                >
+
+                <button type="submit" class="register-btn" id="registerBtn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Register Patient
+                </button>
+
+            </form>
+
+            <!-- SMALL RESULT BOX -->
+            <div id="patientResult" class="patient-result" role="status"></div>
+
+        </section>
+
+
+        <!-- PATIENT RECORDS -->
+        <section class="content-card">
+
+            <h2>
+                <i class="fa-solid fa-users"></i>
+                Registered Patients
+            </h2>
+
+            <p style="color:#8b6971;font-size:13px;margin-bottom:20px;">
+                Patient information retrieved from your MongoDB database.
+            </p>
+
+            <!-- EMPTY MESSAGE -->
+            <div
+                id="emptyPatients"
+                <%= (typeof patients !== 'undefined' && patients.length > 0) ? 'hidden' : '' %>
+                style="text-align:center;padding:35px 15px;background:#fff7f6;border-radius:15px;"
+            >
+
+                <i class="fa-solid fa-user-group"
+                   style="font-size:38px;color:#d995a3;margin-bottom:15px;"></i>
+
+                <h3 style="color:#641d35;margin-bottom:8px;">
+                    No Patients Yet
+                </h3>
+
+                <p style="color:#8b6971;font-size:13px;">
+                    Register your first patient to see their records here.
+                </p>
+
+            </div>
+
+
+            <!-- PATIENT TABLE -->
+            <div
+                id="patientTableContainer"
+                <%= (typeof patients !== 'undefined' && patients.length > 0) ? '' : 'hidden' %>
+                style="overflow-x:auto;"
+            >
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Weight (kg)</th>
+                            <th>Height (cm)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patientTableBody">
+                        <% (typeof patients !== 'undefined' ? patients : []).forEach(patient => { %>
+
+                            <tr>
+                                <td><strong><%= patient.name %></strong></td>
+                                <td><%= patient.age %></td>
+                                <td><%= patient.gender || 'Not specified' %></td>
+                                <td><%= patient.weight %></td>
+                                <td><%= patient.height %></td>
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            Made with ♥ by NutriCare | Your Health, Our Priority
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+const patientForm = document.getElementById('patientForm');
+
+const patientResult = document.getElementById('patientResult');
+
+const patientTableBody = document.getElementById('patientTableBody');
+
+const patientTableContainer = document.getElementById('patientTableContainer');
+
+const emptyPatients = document.getElementById('emptyPatients');
+
+const registerBtn = document.getElementById('registerBtn');
+
+
+patientForm.addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    patientResult.style.display = 'none';
+
+    registerBtn.disabled = true;
+
+    registerBtn.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+    try {
+
+        const formData = new FormData(patientForm);
+
+        const response = await fetch('/patients', {
+            method: 'POST',
+            body: new URLSearchParams(formData),
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Unable to register patient.');
+        }
+
+        const patient = result.patient;
+
+        // SUCCESS MESSAGE
+        patientResult.className = 'patient-result success';
+
+        patientResult.innerHTML =
+            '<i class="fa-solid fa-circle-check"></i> ' +
+            'Patient registered successfully!';
+
+
+        // CREATE NEW TABLE ROW
+        const newRow = document.createElement('tr');
+
+        const values = [
+            patient.name,
+            patient.age,
+            patient.gender || 'Not specified',
+            patient.weight,
+            patient.height
+        ];
+
+        values.forEach((value, index) => {
+
+            const cell = document.createElement('td');
+
+            if (index === 0) {
+
+                const strong = document.createElement('strong');
+
+                strong.textContent = value;
+
+                cell.appendChild(strong);
+
+            } else {
+
+                cell.textContent = value;
+
+            }
+
+            newRow.appendChild(cell);
+
+        });
+
+
+        // ADD NEW PATIENT TO TOP OF TABLE
+        patientTableBody.prepend(newRow);
+
+
+        // SHOW TABLE
+        patientTableContainer.hidden = false;
+
+        emptyPatients.hidden = true;
+
+
+        // CLEAR FORM
+        patientForm.reset();
+
+    } catch (error) {
+
+        patientResult.className = 'patient-result error';
+
+        patientResult.textContent =
+            error.message || 'Something went wrong. Please try again.';
+
+    }
+
+    patientResult.style.display = 'block';
+
+    registerBtn.disabled = false;
+
+    registerBtn.innerHTML =
+        '<i class="fa-solid fa-user-plus"></i> Register Patient';
+
+});
+
+</script>
+
+</body>
+</html>
